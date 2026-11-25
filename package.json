@@ -1,0 +1,69 @@
+{
+  "name": "vite-plugin-wishes",
+  "version": "0.1.0",
+  "description": "Vite-плагин: в dev-режиме выбираете элемент страницы, пишете пожелание — оно сохраняется в папку проекта вместе с местом в коде и скриншотом для AI-агента.",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "inspector",
+    "feedback",
+    "react",
+    "claude-code",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "author": "Максим Мещеряков",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waysharknite/vite-wishes-plugin.git"
+  },
+  "homepage": "https://github.com/waysharknite/vite-wishes-plugin#readme",
+  "bugs": "https://github.com/waysharknite/vite-wishes-plugin/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./client": {
+      "types": "./client.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "vite-plugin-wishes": "./bin/cli.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "skills",
+    "client.d.ts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "vite": ">=5"
+  },
+  "dependencies": {
+    "magic-string": "^1.4.5",
+    "oxc-parser": "^0.160.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "modern-screenshot": "^4.7.0",
+    "tsdown": "~0.23.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}
