@@ -75,7 +75,7 @@ export class Overlay {
   private dialog: HTMLElement | null = null;
   private toastTimer = 0;
 
-  constructor(accent: string) {
+  constructor(accent: string, signal: AbortSignal) {
     this.host = document.createElement('wishes-inspector');
     this.host.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;';
     this.root = this.host.attachShadow({ mode: 'open' });
@@ -85,6 +85,20 @@ export class Overlay {
     // Модальные окна (Radix и т. п.) ловят фокус и нажатия снаружи: свои события оверлей им не отдаёт.
     for (const type of ['focusin', 'focusout', 'pointerdown', 'mousedown', 'keydown'] as const) {
       this.host.addEventListener(type, (event) => event.stopPropagation());
+    }
+    // Но `focusout` срабатывает на поле страницы, которое теряет фокус, а не на оверлее: ловушка
+    // фокуса (Radix FocusScope, focus-trap и т. п.) видит, что фокус ушёл из окна (`relatedTarget` —
+    // наш хост), и тут же возвращает его — в поле пожелания нельзя печатать. Гасим такие события
+    // раньше всех, на window в фазе перехвата.
+    for (const type of ['focusin', 'focusout'] as const) {
+      window.addEventListener(
+        type,
+        (event) => {
+          const to = type === 'focusin' ? event.target : event.relatedTarget;
+          if (to instanceof Node && this.host.contains(to)) event.stopImmediatePropagation();
+        },
+        { capture: true, signal },
+      );
     }
   }
 

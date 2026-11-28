@@ -1,6 +1,6 @@
 {
-  "name": "vite-plugin-wishes",
-  "version": "0.1.0",
+  "name": "@waysharknite-tools/vite-plugin-wishes",
+  "version": "1.0.0",
   "description": "Vite-плагин: в dev-режиме выбираете элемент страницы, пишете пожелание — оно сохраняется в папку проекта вместе с местом в коде и скриншотом для AI-агента.",
   "keywords": [
     "vite",
@@ -33,7 +33,7 @@
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "bin": {
-    "vite-plugin-wishes": "./bin/cli.js"
+    "vite-plugin-wishes": "bin/cli.js"
   },
   "files": [
     "dist",
@@ -65,5 +65,8 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

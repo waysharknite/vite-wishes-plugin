@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npx vite-plugin-wishes skill [--force] — кладёт скилл `/backlog` для Claude Code в `.claude/skills/backlog/`.
+// npx @waysharknite-tools/vite-plugin-wishes skill [--force] — кладёт скилл `/backlog` для Claude Code в `.claude/skills/backlog/`.
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +24,7 @@ const target = join(process.cwd(), '.claude', 'skills', 'backlog', 'SKILL.md');
 const shown = relative(process.cwd(), target);
 
 if (existsSync(target) && !force) {
-  console.error(`${shown} уже есть. Перезаписать: npx vite-plugin-wishes skill --force`);
+  console.error(`${shown} уже есть. Перезаписать: npx @waysharknite-tools/vite-plugin-wishes skill --force`);
   process.exit(1);
 }
 mkdirSync(dirname(target), { recursive: true });

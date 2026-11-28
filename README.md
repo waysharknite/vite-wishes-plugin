@@ -1,4 +1,4 @@
-# vite-plugin-wishes
+# @waysharknite-tools/vite-plugin-wishes
 
 Пожелания к интерфейсу прямо со страницы — для AI-агента.
 
@@ -16,14 +16,14 @@
 ## Установка
 
 ```bash
-npm install -D vite-plugin-wishes
+npm install -D @waysharknite-tools/vite-plugin-wishes
 ```
 
 ```ts
 // vite.config.ts
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import wishes from 'vite-plugin-wishes';
+import wishes from '@waysharknite-tools/vite-plugin-wishes';
 
 export default defineConfig({
   plugins: [wishes(), react()],
@@ -81,7 +81,7 @@ wishes({ inject: false });
 if (import.meta.env.DEV) import('virtual:wishes-client');
 ```
 
-Для TypeScript добавьте `"types": ["vite-plugin-wishes/client"]` в `compilerOptions` tsconfig.
+Для TypeScript добавьте `"types": ["@waysharknite-tools/vite-plugin-wishes/client"]` в `compilerOptions` tsconfig.
 
 ## Что лежит в папке
 
@@ -131,12 +131,12 @@ if (import.meta.env.DEV) import('virtual:wishes-client');
 `.wishes/<id>.png` — элемент с окружением (предок не меньше 480×240, но не шире прокручиваемой
 области), сам элемент обведён цветом `accent`.
 
-Типы записи экспортируются: `import type { WishRecord } from 'vite-plugin-wishes'`.
+Типы записи экспортируются: `import type { WishRecord } from '@waysharknite-tools/vite-plugin-wishes'`.
 
 ## Скилл для Claude Code
 
 ```bash
-npx vite-plugin-wishes skill
+npx @waysharknite-tools/vite-plugin-wishes skill
 ```
 
 Команда кладёт скилл в `.claude/skills/backlog/SKILL.md` (уже есть — добавьте `--force`). После

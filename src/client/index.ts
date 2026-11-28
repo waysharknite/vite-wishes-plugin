@@ -18,8 +18,8 @@ export function start(config: ClientConfig) {
   configureApi(config.route);
   configureInspect(config);
 
-  const overlay = new Overlay(config.accent);
   const controller = new AbortController();
+  const overlay = new Overlay(config.accent, controller.signal);
   const cursorStyle = document.createElement('style');
   cursorStyle.textContent = '* { cursor: crosshair !important; }';
 
