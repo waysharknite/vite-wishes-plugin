@@ -4,8 +4,8 @@
 
 В dev-режиме Vite нажимаете **Ctrl+I**, кликаете по элементу страницы и пишете, что в нём изменить.
 Плагин сохраняет пожелание в папку проекта `.wishes/` вместе с местом в коде (`src/Card.tsx:42:7`),
-компонентом, текстом и селектором элемента и скриншотом. Потом агент (например, Claude Code со
-скиллом `/backlog`) читает папку, правит код и удаляет выполненное.
+компонентом, текстом и селектором элемента и скриншотом. Потом агент (Claude Code, Codex, Cursor и
+другие — со скиллом `backlog`) читает папку, правит код и удаляет выполненное.
 
 - Только `vite dev`: в production-сборку не попадает ничего.
 - Место в коде для любого JSX: проверено на React 18 и 19, подходит Preact и Solid. В остальных
@@ -133,19 +133,34 @@ if (import.meta.env.DEV) import('virtual:wishes-client');
 
 Типы записи экспортируются: `import type { WishRecord } from '@waysharknite-tools/vite-plugin-wishes'`.
 
-## Скилл для Claude Code
+## Скилл для AI-агента
 
-```bash
-npx @waysharknite-tools/vite-plugin-wishes skill
-```
+Скилл `backlog` написан в формате [Agent Skills](https://agentskills.io) (`SKILL.md`) и подходит
+всем агентам, которые этот формат понимают. Команда установки кладёт его в папку скиллов нужного
+агента в корне проекта:
 
-Команда кладёт скилл в `.claude/skills/backlog/SKILL.md` (уже есть — добавьте `--force`). После
-этого в Claude Code команда `/backlog` читает все пожелания со скриншотами, находит код, показывает
-план, выполняет ясные пункты, проверяет проект и удаляет выполненные файлы. Спорное и неясное
-остаётся в папке с вопросом к вам.
+| Агент          | Команда установки                                            | Куда кладёт                         | Как вызвать                |
+| -------------- | ------------------------------------------------------------ | ----------------------------------- | -------------------------- |
+| Claude Code    | `npx @waysharknite-tools/vite-plugin-wishes skill claude`    | `.claude/skills/backlog/SKILL.md`   | `/backlog`                 |
+| Codex          | `npx @waysharknite-tools/vite-plugin-wishes skill codex`     | `.agents/skills/backlog/SKILL.md`   | `$backlog`                 |
+| Cursor         | `npx @waysharknite-tools/vite-plugin-wishes skill cursor`    | `.cursor/skills/backlog/SKILL.md`   | `/backlog`                 |
+| GitHub Copilot | `npx @waysharknite-tools/vite-plugin-wishes skill copilot`   | `.github/skills/backlog/SKILL.md`   | `/backlog`                 |
+| Gemini CLI     | `npx @waysharknite-tools/vite-plugin-wishes skill gemini`    | `.gemini/skills/backlog/SKILL.md`   | «разбери пожелания»        |
+| OpenCode       | `npx @waysharknite-tools/vite-plugin-wishes skill opencode`  | `.opencode/skills/backlog/SKILL.md` | «разбери пожелания»        |
+| Windsurf       | `npx @waysharknite-tools/vite-plugin-wishes skill windsurf`  | `.windsurf/skills/backlog/SKILL.md` | `@backlog`                 |
 
-Другому агенту достаточно сказать: «прочитай `.wishes/*.json` и PNG рядом, выполни пожелания,
-удали выполненные».
+- Без имени агента (`… skill`) ставится для Claude Code.
+- Можно сразу несколько: `… skill codex cursor`, или все: `… skill all`.
+- Файл уже есть — команда его не трогает; перезаписать: добавьте `--force`.
+- Папку `.agents/skills/` кроме Codex читают и Cursor, Gemini CLI, OpenCode, а `.claude/skills/` —
+  Cursor и OpenCode: одной установки часто хватает на несколько агентов.
+
+После вызова агент читает все пожелания со скриншотами, находит код, показывает план, выполняет
+ясные пункты, проверяет проект и удаляет выполненные файлы. Спорное и неясное остаётся в папке с
+вопросом к вам.
+
+Агенту без поддержки скиллов достаточно сказать: «прочитай `.wishes/*.json` и PNG рядом, выполни
+пожелания, удали выполненные».
 
 ## Как это устроено
 

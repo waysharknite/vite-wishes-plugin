@@ -1,6 +1,6 @@
 {
   "name": "@waysharknite-tools/vite-plugin-wishes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vite-плагин: в dev-режиме выбираете элемент страницы, пишете пожелание — оно сохраняется в папку проекта вместе с местом в коде и скриншотом для AI-агента.",
   "keywords": [
     "vite",
